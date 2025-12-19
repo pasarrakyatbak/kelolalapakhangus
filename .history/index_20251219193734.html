@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Manajemen Lapak Hangus - Panitia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <span class="navbar-brand fw-bold text-warning d-flex align-items-center">
+                <i class="fa-solid fa-fire-circle-exclamation me-2"></i>
+                <span class="d-none d-sm-inline">MANAJEMEN HANGUS</span>
+                <span class="d-inline d-sm-none">M-HANGUS</span>
+            </span>
+            <button class="btn btn-warning btn-sm fw-bold rounded-pill px-3" onclick="syncData()">
+                <i class="fa-solid fa-rotate"></i> <span class="d-none d-md-inline">Sinkron Absensi</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row g-3">
+            <div class="col-12 col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 text-danger fw-bold"><i class="fa-solid fa-clock-rotate-left me-2"></i>BELUM
+                            PROSES</h6>
+                        <span id="badgeBelum" class="badge bg-danger rounded-pill">0</span>
+                    </div>
+                    <div class="card-body p-2">
+                        <div id="listBelum" class="list-container">
+                            <div class="text-center py-5">
+                                <div class="spinner-border text-danger" role="status"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 text-success fw-bold"><i class="fa-solid fa-circle-check me-2"></i>SUDAH PROSES
+                        </h6>
+                        <span id="badgeSudah" class="badge bg-success rounded-pill">0</span>
+                    </div>
+                    <div class="card-body p-2">
+                        <div id="listSudah" class="list-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalTindakan" data-bs-backdrop="static" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
+            <div class="modal-content border-0">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title fw-bold">Lapak #<span id="modalNoLapak"></span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="inputNoLapak">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small text-uppercase">Opsi Tindakan</label>
+                        <select id="selectStatus" class="form-select form-select-lg shadow-none"
+                            onchange="toggleInputBaru()">
+                            <option value="Diaktifkan Kembali">Diaktifkan Kembali</option>
+                            <option value="Diganti Pelapak">Diganti Pelapak</option>
+                        </select>
+                    </div>
+                    <div id="formPelapakBaru" style="display: none;" class="fade-in">
+                        <div class="card bg-light border-0">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold">Nama Pelapak Baru</label>
+                                    <input type="text" id="inputNamaBaru" class="form-control shadow-none"
+                                        placeholder="...">
+                                </div>
+                                <div class="mb-0">
+                                    <label class="form-label small fw-bold">Jenis Jualan</label>
+                                    <input type="text" id="inputJualanBaru" class="form-control shadow-none"
+                                        placeholder="...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer flex-column">
+                    <button type="button" class="btn btn-primary btn-lg w-100 mb-2 rounded-3"
+                        onclick="submitProses()">SIMPAN DATA</button>
+                    <button type="button" class="btn btn-link text-muted btn-sm w-100"
+                        data-bs-dismiss="modal">Batalkan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

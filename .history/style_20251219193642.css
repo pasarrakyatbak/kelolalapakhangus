@@ -1,0 +1,46 @@
+:root {
+    --danger-soft: #fff5f5;
+    --success-soft: #f6fff9;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.card {
+    border-radius: 15px;
+}
+
+.list-group-item {
+    border-left: 6px solid transparent;
+    padding: 1.2rem;
+    transition: 0.2s;
+}
+
+.item-belum {
+    border-left-color: #dc3545;
+    background-color: var(--danger-soft);
+}
+
+.item-sudah {
+    border-left-color: #198754;
+    background-color: var(--success-soft);
+    opacity: 0.85;
+}
+
+.no-lapak {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #333;
+}
+
+.badge-status {
+    font-size: 0.75rem;
+    padding: 0.4em 0.8em;
+    border-radius: 50px;
+}
+
+.btn-proses {
+    border-radius: 8px;
+    font-weight: 600;
+}
